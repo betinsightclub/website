@@ -674,7 +674,7 @@ Description: Betting calculator for bankroll development and unit usage
 
     const biCopy={"of":"sur","loss":"Perte","gain":"Gain","zero":"Équilibre","guarantee":"Garantie de satisfaction (restitution des Units)","note":"Units achetées uniquement : les pronostics perdants restituent les Units de déblocage après validation, pas la mise. Modèle : 10 pronostics débloqués avant validation. Les Units gratuites et les paris annulés ou remboursés ne sont pas modélisés.","net":"Units consommées nettes","refund":"Units restituées","compare":"Comparaison des coûts de déblocage","with":"Avec garantie","without":"Sans garantie","used":"Consommation nette d’Units","value":"Valeur des Units consommées","cash":"Dépenses en packs","remaining":"Units restantes","profit":"Résultat après coût des Units","save":"Économie d’Units consommées","model":"Les intervalles de cotes utilisent leur point médian. Le choix des Units limite les cotes uniquement dans cette simulation. Les couleurs concernent le premier bloc de 10 après le coût des Units.","stake":"Coût du pronostic / mise simulée"};
 
-    const biMinOdds=Object.freeze({1:3.5,2:3,3:2,4:1.7,5:1.7});
+    const biMinOdds=Object.freeze({1:3.5,2:1.7,3:1.7,4:1.7,5:1.7});
     const biBands=[[1.7,1.7],[1.8,1.8],[1.9,1.9],[2,2],[2,3],[3,4],[3.5,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,10]];
     // Match the existing minimum-odds tiers, without changing calculator rules.
     const biTierColors=Object.freeze({
