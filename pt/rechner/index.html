@@ -674,7 +674,7 @@ Description: Betting calculator for bankroll development and unit usage
 
     const biCopy={"of":"de","loss":"Prejuízo","gain":"Lucro","zero":"Equilíbrio","guarantee":"Garantia de satisfação (devolução de Units)","note":"Somente Units compradas: os palpites perdidos devolvem as Units de desbloqueio após a avaliação, não o valor apostado. Modelo: 10 palpites desbloqueados antes da avaliação. Não inclui Units gratuitas nem apostas anuladas ou reembolsadas.","net":"Units consumidas líquidas","refund":"Units devolvidas","compare":"Comparação dos custos de desbloqueio","with":"Com garantia","without":"Sem garantia","used":"Consumo líquido de Units","value":"Valor das Units consumidas","cash":"Gastos com pacotes","remaining":"Units restantes","profit":"Resultado após o custo das Units","save":"Economia no consumo de Units","model":"Os intervalos de odds usam o ponto médio. A seleção de Units limita as odds apenas nesta simulação. As cores correspondem ao primeiro bloco de 10 após os custos das Units.","stake":"Custo do palpite / aposta simulada"};
 
-    const biMinOdds=Object.freeze({1:3.5,2:3,3:2,4:1.7,5:1.7});
+    const biMinOdds=Object.freeze({1:3.5,2:1.7,3:1.7,4:1.7,5:1.7});
     const biBands=[[1.7,1.7],[1.8,1.8],[1.9,1.9],[2,2],[2,3],[3,4],[3.5,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,10]];
     // Match the existing minimum-odds tiers, without changing calculator rules.
     const biTierColors=Object.freeze({
