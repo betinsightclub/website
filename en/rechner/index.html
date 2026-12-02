@@ -674,7 +674,7 @@ Description: Betting calculator for bankroll development and unit usage
 
     const biCopy={"of":"of","loss":"Loss","gain":"Profit","zero":"Break-even","guarantee":"Satisfaction guarantee (Units-back guarantee)","note":"Purchased Units only: losing picks return the unlock Units after settlement, not the betting stake. Model: 10 picks are unlocked before settlement. Free Units and void/push bets are not modelled.","net":"Net Units consumed","refund":"Refunded Units","compare":"Unlock cost comparison","with":"With guarantee","without":"Without guarantee","used":"Net Units consumed","value":"Value of consumed Units","cash":"Package spending","remaining":"Remaining Units","profit":"Betting result after Unit costs","save":"Savings in Unit consumption","model":"Odds ranges use their midpoint. Unit selection restricts odds only in this simulation. Win-count colours refer to the first block of 10 after Unit costs.","minus":"Loss after Unit costs","stake":"Tip cost / modelled stake"};
 
-    const biMinOdds=Object.freeze({1:3.5,2:3,3:2,4:1.7,5:1.7});
+    const biMinOdds=Object.freeze({1:3.5,2:1.7,3:1.7,4:1.7,5:1.7});
     const biBands=[[1.7,1.7],[1.8,1.8],[1.9,1.9],[2,2],[2,3],[3,4],[3.5,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,10]];
     // Match the existing minimum-odds tiers, without changing calculator rules.
     const biTierColors=Object.freeze({
