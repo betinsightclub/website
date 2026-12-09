@@ -115,7 +115,9 @@ const reviewedIds=new Set(["BI-20261004-011406-MAR","BI-20261004-011255-MAR","BI
 function renderHistory(){
  tb.innerHTML="";
  if(!visible.length){const row=document.createElement("tr");const cell=document.createElement("td");cell.colSpan=8;cell.textContent=U.empty;row.appendChild(cell);tb.appendChild(row);return;}
- visible.forEach((g,i)=>{
+ // Display newest results first, preserving chronological chart indexes and calculations.
+ for(let i=visible.length-1;i>=0;i--){
+  const g=visible[i];
   const [slug,n,d,l,score,q,u,m,s,fd,cd,tip,reportPath]=g;
   const tr=document.createElement("tr");
   const who=selected===ALL?'<small style="display:block;color:#a4bdcd">'+escapeHtml(nameFor(tipperOf(g)))+"</small>":"";
@@ -128,7 +130,7 @@ function renderHistory(){
   rr.innerHTML='<td colspan="8"><div class="detail-box"><div class="detail-grid"><div class="detail-item"><span>'+t.league+'</span><strong>'+escapeHtml(i18n.league(l,c))+'</strong></div><div class="detail-item"><span>'+t.market+'</span><strong>'+escapeHtml(i18n.market(m,c))+'</strong></div><div class="detail-item"><span>'+t.tip+'</span><strong>'+escapeHtml(i18n.selection(tip[c]||tip.de,c,knownId))+'</strong></div><div class="detail-item"><span>'+t.stake+'</span><strong>'+u+' Units</strong></div></div><div class="detail-copy">'+escapeHtml(i18n.selection(tip[c]||tip.de,c,knownId))+' · '+escapeHtml(score)+'</div><a class="report-link" href="'+escapeHtml(reportHref)+'">'+t.report+'</a></div></td>';
   if(reportPath==="__none__"){const a=rr.querySelector(".report-link");if(a){a.removeAttribute("href");a.textContent=pendingText;a.classList.add("report-pending");a.setAttribute("aria-disabled","true")}}
   tb.appendChild(rr);
- });
+ }
  tb.querySelectorAll(".detail-btn").forEach(b=>b.onclick=()=>{const r=document.getElementById(b.dataset.target),opened=r.classList.toggle("open");b.textContent=opened?t.close:t.details;});
 }
 const W=1120,H=430,L=78,R=138,T=38,B=56,ns="http://www.w3.org/2000/svg";
