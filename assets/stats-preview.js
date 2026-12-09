@@ -14,18 +14,36 @@
 ["girona-fc-albacete-25-09-2026","Girona FC – Albacete","25.09.2026","LaLiga 2","—","1,56",4,"1X2","won",0,0,{"de":"Girona FC gewinnt","en":"Girona FC to win","es":"Gana Girona FC","pt":"Girona FC vence","it":"Vittoria Girona FC","fr":"Victoire de Girona FC"},"/de/tipps/girona-fc-albacete-25-09-2026/"],
 ["real-valladolid-cf-cordoba-27-09-2026","Real Valladolid CF – Córdoba","27.09.2026","LaLiga 2","—","2,46",3,"1X2","won",0,0,{"de":"Real Valladolid CF gewinnt","en":"Real Valladolid CF to win","es":"Gana Real Valladolid CF","pt":"Real Valladolid CF vence","it":"Vittoria Real Valladolid CF","fr":"Victoire du Real Valladolid CF"},"__auto__:BI-20260927-040207-MAR"]
 ];
-const AI_WEEKLY="BetInsight KI Wochen-Spezial";
+const AI_WEEKLY="__weekly__", ALL="__all__";
 const isWeeklyId=id=>/^BI-WS-/i.test(String(id||""));
-const LIVE_RESULTS_URL="https://lszlaglwlixejzytrurg.supabase.co/functions/v1/betinsight-member-gateway?route=tip-results";
+const LIVE_RESULTS_URL="https://lszlaglwlixejzytrurg.supabase.co/functions/v1/betinsight-tip-performance?view=statistics-v2";
 const tipperMap={"crystal-palace-man-city-28-08-2026":"Martin","hoffenheim-dortmund-05-09-2026":"Frank","dortmund-villarreal-08-09-2026":"Frank","darmstadt-bielefeld-11-09-2026":"Frank","bochum-greuther-fuerth-12-09-2026":"Frank","real-sociedad-atletico-chelsea-hull-12-09-2026":"Martin","villarreal-real-betis-leeds-newcastle-14-09-2026":"Martin","real-betis-getafe-17-09-2026":"Martin","malaga-villarreal-17-09-2026":"Martin","holstein-kiel-vfl-osnabrueck-19-09-2026":"Frank","kaiserslautern-braunschweig-19-09-2026":"Frank","valencia-real-sociedad-20-09-2026":"Martin","girona-fc-albacete-25-09-2026":"Martin","real-valladolid-cf-cordoba-27-09-2026":"Martin"};
 const knownIdToSlug={"BI-20260826-001536-MAR":"crystal-palace-man-city-28-08-2026","BI-20260904-163328-FRA":"hoffenheim-dortmund-05-09-2026","BI-20260908-151838-FRA":"dortmund-villarreal-08-09-2026","BI-20260911-110018-FRA":"darmstadt-bielefeld-11-09-2026","BI-20260911-105547-FRA":"bochum-greuther-fuerth-12-09-2026","BI-20260912-004348-MAR":"real-sociedad-atletico-chelsea-hull-12-09-2026","BI-20260914-175440-MAR":"villarreal-real-betis-leeds-newcastle-14-09-2026","BI-20260917-003712-MAR":"real-betis-getafe-17-09-2026","BI-20260917-003813-MAR":"malaga-villarreal-17-09-2026","BI-20260918-160859-FRA":"holstein-kiel-vfl-osnabrueck-19-09-2026","BI-20260918-164427-FRA":"kaiserslautern-braunschweig-19-09-2026","BI-20260920-134759-MAR":"valencia-real-sociedad-20-09-2026","BI-20260925-185756-MAR":"girona-fc-albacete-25-09-2026","BI-20260927-040207-MAR":"real-valladolid-cf-cordoba-27-09-2026"};
 const pn=v=>{const s=String(v??"").trim();if(!s)return 0;return Number(s.includes(",")?s.replace(/\./g,"").replace(",","."):s)||0};
 const dateNum=v=>{const m=String(v||"").match(/(\d{2})\.(\d{2})\.(\d{4})/);return m?Number(m[3]+m[2]+m[1]):0};
 const slugify=v=>String(v||"tipp").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function calcModel(rows){let bf=1000,gf=1000,bc=1000,gc=1000;const out={fixed:{blue:[1000],green:[1000],total:[1000]},compound:{blue:[1000],green:[1000],total:[1000]}};for(const g of rows){const q=pn(g[5]),u=pn(g[6]),won=g[8]==="won",frank=tipperMap[g[0]]==="Frank";const fd=won?u*10*(q-1):-u*10;if(frank)gf+=fd;else bf+=fd;const base=frank?gc:bc,stake=base*(u/100),cd=won?stake*(q-1):-stake;if(frank)gc+=cd;else bc+=cd;g[9]=fd;g[10]=cd;out.fixed.blue.push(bf);out.fixed.green.push(gf);out.fixed.total.push(1000+(bf-1000)+(gf-1000));out.compound.blue.push(bc);out.compound.green.push(gc);out.compound.total.push(1000+(bc-1000)+(gc-1000))}return out}
-try{const rr=await fetch(LIVE_RESULTS_URL,{cache:"no-store"});if(rr.ok){const live=await rr.json();if(Array.isArray(live)){const bySlug=new Map(G.map((g,i)=>[g[0],i]));const valid=live.filter(r=>r&&r.qualitaetsrelevant==="JA"&&r.sichtbar_fuer_teilnehmer==="JA"&&(r.ergebnis_status==="GEWONNEN"||r.ergebnis_status==="VERLOREN")&&dateNum(r.spiel_datum)>=20260828&&pn(r.preis_units)>0).sort((a,b)=>dateNum(a.spiel_datum)-dateNum(b.spiel_datum)||String(a.bestaetigt_am||"").localeCompare(String(b.bestaetigt_am||"")));for(const r of valid){const weekly=isWeeklyId(r.tipp_id);let slug=knownIdToSlug[r.tipp_id];if(slug&&bySlug.has(slug)){const g=G[bySlug.get(slug)];if(r.endergebnis)g[4]=r.endergebnis;if(r.quote)g[5]=r.quote;if(r.preis_units)g[6]=weekly?1:pn(r.preis_units);if(r.markt)g[7]=r.markt;g[8]=r.ergebnis_status==="GEWONNEN"?"won":"lost";tipperMap[slug]=weekly?AI_WEEKLY:(r.tippgeber||tipperMap[slug]);continue}slug=weekly?"wochen-spezial-"+String(r.tipp_id):slugify(r.spiel)+"-"+String(r.spiel_datum||"").replace(/\./g,"-");if(bySlug.has(slug))continue;const tx=String(r.tipp||r.spiel||"");const tips={de:tx,en:tx,es:tx,pt:tx,it:tx,fr:tx};G.push([slug,r.spiel||"",r.spiel_datum||"",r.liga||"",r.endergebnis||"—",r.quote||"",weekly?1:pn(r.preis_units),r.markt||"",r.ergebnis_status==="GEWONNEN"?"won":"lost",0,0,tips,"__auto__:"+String(r.tipp_id||"")]);tipperMap[slug]=weekly?AI_WEEKLY:(r.tippgeber||"");knownIdToSlug[r.tipp_id]=slug;bySlug.set(slug,G.length-1)}}}}catch(e){}
-
-G.sort((a,b)=>dateNum(a[2])-dateNum(b[2]));
+const legacy=new Map(G.map(g=>[g[0],g]));G=[];
+let roster=new Map(),signature=null;
+const escapeHtml=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function rowKey(r){return isWeeklyId(r.tipp_id)||String(r.tipp_quelle||"")==="BETINSIGHT_WOCHEN_SPEZIAL"?AI_WEEKLY:String(r.tippgeber_id||"").trim()||"name:"+String(r.tippgeber||"").trim();}
+function normalizeSnapshot(data){
+ if(data?.ok!==true||data.version!==2||!Array.isArray(data.results)||!Array.isArray(data.tipsters)||data.count!==data.results.length)throw Error("INVALID_STATISTICS");
+ const names=new Map(data.tipsters.filter(x=>x.id&&x.name).map(x=>[String(x.id),String(x.name)]));
+ const seen=new Set(),out=[];
+ const rows=[...data.results].sort((a,b)=>dateNum(a.spiel_datum)-dateNum(b.spiel_datum)||String(a.bestaetigt_am||"").localeCompare(String(b.bestaetigt_am||""))||String(a.tipp_id).localeCompare(String(b.tipp_id)));
+ for(const r of rows){
+  const id=String(r.tipp_id||"").trim(),key=rowKey(r),weekly=key===AI_WEEKLY;
+  if(!id||seen.has(id)||r.bestaetigungsstatus!=="BESTAETIGT"||r.qualitaetsrelevant!=="JA"||r.sichtbar_fuer_teilnehmer!=="JA"||!["GEWONNEN","VERLOREN"].includes(r.ergebnis_status)||!dateNum(r.spiel_datum)||pn(r.quote)<=1||(!weekly&&pn(r.preis_units)<=0))continue;
+  seen.add(id);
+  if(!weekly&&!names.has(key))names.set(key,String(r.tippgeber||r.tippgeber_id||"—"));
+  const slug=knownIdToSlug[id]||"tip-"+id,old=legacy.get(slug),tx=String(r.tipp||r.spiel||"");
+  const tips=old&&old[11]&&old[11].de===tx?old[11]:{de:tx,en:tx,es:tx,pt:tx,it:tx,fr:tx,nl:tx,zh:tx};
+  const entry=[slug,r.spiel||"",r.spiel_datum||"",r.liga||"",r.endergebnis||"—",r.quote,weekly?1:pn(r.preis_units),r.markt||"",r.ergebnis_status==="GEWONNEN"?"won":"lost",0,0,tips,old?.[12]||"__auto__:"+id,key];
+  knownIdToSlug[id]=slug;out.push(entry);
+ }
+ return {names,out};
+}
 const c=document.documentElement.lang.toLowerCase().split("-")[0],t=I[c]||I.de;
 const ui={
 de:{label:"Statistik nach Tippgeber und Strategie",intro:"Wähle Martin, Frank oder BetInsight KI Wochen-Spezial aus.",martin:"Tippgeber Martin",frank:"Tippgeber Frank",chart:"Individueller Kapitalverlauf · nur die Tipps des ausgewählten Tippgebers",frankPause:"Frank veröffentlicht derzeit keine neuen Tipps. Seine bisherigen Ergebnisse bleiben weiterhin einsehbar.",current:"Aktueller Wert",profit:"Gewinn / Verlust",last:"Letzter gewerteter Tipp",empty:"Für diesen Tippgeber liegen noch keine gewerteten Tipps vor."},
@@ -38,31 +56,23 @@ nl:{label:"Statistieken per tipgever",intro:"Kies een tipgever om alleen zijn re
 zh:{label:"按分析員查看統計",intro:"選擇分析員，僅查看該分析員的成績。",martin:"分析員 Martin",frank:"分析員 Frank",chart:"個別資金表現 · 僅顯示所選分析員",frankPause:"Frank 目前暫停發布新預測，其過往成績仍可查看。",current:"目前資金",profit:"盈虧",last:"最近納入統計的預測",empty:"此分析員尚無納入統計的預測。"}
 }[c]||null;
 const U=ui||{label:"Statistik nach Tippgeber",intro:"Wähle einen Tippgeber aus.",martin:"Tippgeber Martin",frank:"Tippgeber Frank",chart:"Individueller Kapitalverlauf",frankPause:"Frank veröffentlicht derzeit keine neuen Tipps.",current:"Aktueller Wert",profit:"Gewinn / Verlust",last:"Letzter gewerteter Tipp",empty:"Noch keine gewerteten Tipps."};
-const WEEKLY_STAKE_NOTE=({de:"BetInsight KI Wochen-Spezial: Eigene Statistik, Startkapital 1.000 €, immer 1 Unit = 10 € je Tipp. Kein Zinseszins und keine Übernahme anderer Tippgeber.",en:"BetInsight AI Weekly Special: independent €1,000 bankroll, fixed 1 Unit = €10 per tip, no compounding."}[c]||"BetInsight KI Wochen-Spezial: separate €1,000 bankroll, fixed €10 stake per tip.");
+const V=({"de":["Gesamtperformance","Tippgeber auswählen","BetInsight KI Wochen-Spezial","Alle bestätigten Tipps aller Tippgeber und Strategien","Live-Statistik derzeit nicht verfügbar. Bitte erneut versuchen.","Aktualisierung fehlgeschlagen · letzter verfügbarer Datenstand","Tippgeber","KI-Tipps bleiben auch in der Gesamtansicht bei einem festen Einsatz von 10 €.","BetInsight KI Wochen-Spezial: Start 1.000 €, immer 1 Unit = 10 € je Tipp; kein Zinseszins."],"en":["Overall performance","Select tipster","BetInsight AI Weekly Special","All confirmed tips across tipsters and strategies","Live statistics currently unavailable. Please try again.","Refresh failed · last available data","Tipster","AI tips retain a fixed €10 stake in the overall view.","BetInsight AI Weekly Special: starting capital €1,000, fixed 1 Unit = €10 per tip; no compounding."],"es":["Rendimiento global","Seleccionar pronosticador","Especial semanal de IA BetInsight","Todos los pronósticos confirmados de todos los pronosticadores y estrategias","Estadísticas en directo no disponibles. Inténtalo de nuevo.","Error de actualización · últimos datos disponibles","Pronosticador","Los pronósticos de IA mantienen una apuesta fija de 10 € también en la vista global.","Especial semanal de IA BetInsight: capital inicial 1.000 €, 1 Unit fija = 10 € por pronóstico; sin interés compuesto."],"pt":["Desempenho geral","Selecionar analista","Especial semanal de IA BetInsight","Todos os prognósticos confirmados de todos os analistas e estratégias","Estatísticas ao vivo indisponíveis. Tente novamente.","Falha na atualização · últimos dados disponíveis","Analista","Os prognósticos de IA mantêm a aposta fixa de 10 € na visão geral.","Especial semanal de IA BetInsight: capital inicial de 1.000 €, 1 Unit fixa = 10 € por prognóstico; sem juros compostos."],"it":["Performance complessiva","Seleziona tipster","Speciale settimanale IA BetInsight","Tutti i pronostici confermati di tutti i tipster e le strategie","Statistiche in tempo reale non disponibili. Riprova.","Aggiornamento non riuscito · ultimi dati disponibili","Tipster","Anche nella vista complessiva i pronostici IA mantengono la puntata fissa di 10 €.","Speciale settimanale IA BetInsight: capitale iniziale 1.000 €, 1 Unit fissa = 10 € per pronostico; senza interesse composto."],"fr":["Performance globale","Choisir un pronostiqueur","Spécial hebdomadaire IA BetInsight","Tous les pronostics confirmés de tous les pronostiqueurs et stratégies","Statistiques en direct indisponibles. Réessayez.","Échec de l’actualisation · dernières données disponibles","Pronostiqueur","Les pronostics IA conservent une mise fixe de 10 € dans la vue globale.","Spécial hebdomadaire IA BetInsight : capital initial de 1 000 €, 1 Unit fixe = 10 € par pronostic ; sans intérêts composés."],"nl":["Totale prestaties","Selecteer tipgever","BetInsight AI-weekspecial","Alle bevestigde tips van alle tipgevers en strategieën","Live-statistieken momenteel niet beschikbaar. Probeer opnieuw.","Vernieuwen mislukt · laatst beschikbare gegevens","Tipgever","AI-tips behouden ook in het totaaloverzicht een vaste inzet van € 10.","BetInsight AI-weekspecial: startkapitaal € 1.000, vaste 1 Unit = € 10 per tip; geen samengestelde groei."],"zh":["整體績效","選擇分析員","BetInsight AI 每週特別預測","所有分析員及策略的已確認預測","即時統計暫時無法取得，請重試。","更新失敗 · 最後可用資料","分析員","整體績效中的 AI 預測仍採用每次 10 歐元的固定投入。","BetInsight AI 每週特別預測：起始資金 1,000 歐元，每次固定 1 單位＝10 歐元，不計複利。"]})[c]||(["Overall performance","Select tipster","BetInsight AI Weekly Special","All confirmed tips across tipsters and strategies","Live statistics currently unavailable. Please try again.","Refresh failed · last available data","Tipster","AI tips retain a fixed €10 stake in the overall view.","BetInsight AI Weekly Special: starting capital €1,000, fixed 1 Unit = €10 per tip; no compounding."]);
+const [overallLabel,selectLabel,weeklyLabel,overallLead,errorLabel,staleLabel,tipsterLabel,overallNote,WEEKLY_STAKE_NOTE]=V;
+const nameFor=key=>key===ALL?overallLabel:key===AI_WEEKLY?weeklyLabel:roster.get(key)||key;
 const loc={de:"de-DE",en:"en-GB",es:"es-ES",pt:"pt-PT",it:"it-IT",fr:"fr-FR",nl:"nl-NL",zh:"zh-TW"}[c]||"de-DE";
 const money=n=>new Intl.NumberFormat(loc,{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 const delta=n=>(n>=0?"+":"−")+money(Math.abs(n));
 const pendingText=({de:"Spielbericht wird vorbereitet",en:"Match report is being prepared",es:"El informe del partido se está preparando",pt:"Relatório da partida em preparação",it:"Resoconto della partita in preparazione",fr:"Compte rendu du match en préparation",nl:"Wedstrijdverslag wordt voorbereid",zh:"比賽報告正在準備中"}[c]||"Spielbericht wird vorbereitet");
 const i18n=window.BetInsightResultI18n||{match:v=>v,market:v=>v,league:v=>v,selection:v=>v};
-function tipperOf(row){
- const report=String(row[12]||"");
- const id=report.startsWith("__auto__:")?report.slice(9):Object.keys(knownIdToSlug).find(k=>knownIdToSlug[k]===row[0])||"";
- const raw=String(tipperMap[row[0]]||"").trim().toLowerCase();
- if(isWeeklyId(id)||raw.includes("wochen-spezial")||raw.includes("weekly-special"))return AI_WEEKLY;
- if(raw.includes("martin")||/(^|[^a-z])mar([^a-z]|$)/.test(raw))return "Martin";
- if(raw.includes("frank")||/(^|[^a-z])fra([^a-z]|$)/.test(raw))return "Frank";
- if(raw)return "";
- return /-MAR$/i.test(id)?"Martin":/-FRA$/i.test(id)?"Frank":"";
-}
+function tipperOf(row){return row[13];}
 function calcTipperModel(rows,weeklyFlat=false){
  let fixed=1000,compound=1000;
  const model={fixed:[fixed],compound:[compound]};
  for(const r of rows){
-  const quote=pn(r[5]),units=weeklyFlat?1:pn(r[6]),won=r[8]==="won";
-  if(weeklyFlat)r[6]=1;
+  const isWeeklyRow=weeklyFlat||tipperOf(r)===AI_WEEKLY,quote=pn(r[5]),units=isWeeklyRow?1:pn(r[6]),won=r[8]==="won";
   const fixedChange=won?units*10*(quote-1):-units*10;
   const stake=compound*units/100;
-  const compoundChange=weeklyFlat?fixedChange:(won?stake*(quote-1):-stake);
+  const compoundChange=isWeeklyRow?fixedChange:(won?stake*(quote-1):-stake);
   fixed+=fixedChange;compound+=compoundChange;
   r[9]=fixedChange;r[10]=compoundChange;
   model.fixed.push(fixed);model.compound.push(compound);
@@ -90,9 +100,17 @@ document.querySelector("[data-start]").textContent=money(1000);
 const tb=document.querySelector("tbody");
 const picker=document.createElement("div");
 picker.className="tipper-filter";
-picker.innerHTML='<div class="tipper-filter-heading"><div><h2>'+U.label+'</h2><p>'+U.intro+'</p></div><div class="tipper-tabs" role="group" aria-label="'+U.label+'"><button type="button" class="tipper-tab active" data-tipper="Martin" aria-pressed="true">'+U.martin+'</button><button type="button" class="tipper-tab" data-tipper="Frank" aria-pressed="false">'+U.frank+'</button><button type="button" class="tipper-tab" data-tipper="'+AI_WEEKLY+'" aria-pressed="false">'+AI_WEEKLY+'</button></div></div><p class="tipper-pause" role="status" hidden>'+U.frankPause+'</p><p class="tipper-pause" data-weekly-stake hidden>'+WEEKLY_STAKE_NOTE+'</p>';
+picker.innerHTML='<div class="tipper-filter-heading"><div><h2>'+escapeHtml(overallLabel)+'</h2><p>'+escapeHtml(overallLead)+'</p></div><div class="tipper-tabs" role="group" aria-label="'+escapeHtml(selectLabel)+'"><button type="button" class="tipper-tab active" data-tipper="__all__" aria-pressed="true">'+escapeHtml(overallLabel)+'</button><label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>'+escapeHtml(selectLabel)+'</span><select data-tipster-select style="max-width:100%;min-width:12rem;background:#0b2535;color:#f5fbff;border:1px solid #31546b;border-radius:10px;padding:10px;font:inherit"></select></label><button type="button" class="tipper-tab" data-tipper="__weekly__" aria-pressed="false">'+escapeHtml(weeklyLabel)+'</button></div></div><p data-stat-status role="status" aria-live="polite" hidden></p><p class="tipper-pause" data-weekly-stake hidden>'+escapeHtml(WEEKLY_STAKE_NOTE)+'</p>';
 document.querySelector(".chart-card").before(picker);
-let selected="Martin",mode="fixed",visible=[],model=calcTipperModel([]);
+let selected=ALL,mode="fixed",visible=[],model=calcTipperModel([]);
+const dropdown=picker.querySelector("[data-tipster-select]"),statusLine=picker.querySelector("[data-stat-status]");
+function buildMenu(){
+ dropdown.replaceChildren();
+ const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent=selectLabel;dropdown.appendChild(placeholder);
+ const names=[...roster].sort((a,b)=>a[1].localeCompare(b[1],loc)||a[0].localeCompare(b[0]));
+ for(const [key,name] of names){const option=document.createElement("option");option.value=key;option.textContent=name;dropdown.appendChild(option);}
+ dropdown.value=roster.has(selected)?selected:"";
+}
 const reviewedIds=new Set(["BI-20261004-011406-MAR","BI-20261004-011255-MAR","BI-20261002-145749-MAR","BI-20260927-040207-MAR","BI-20260925-185756-MAR","BI-20261009-172442-MAR","BI-20260826-001536-MAR","BI-20260904-163328-FRA","BI-20260908-151838-FRA","BI-20260911-110018-FRA","BI-20260911-105547-FRA","BI-20260912-004348-MAR","BI-20260914-175440-MAR","BI-20260917-003712-MAR","BI-20260917-003813-MAR","BI-20260918-160859-FRA","BI-20260918-164427-FRA","BI-20260920-134759-MAR"]);
 function renderHistory(){
  tb.innerHTML="";
@@ -100,13 +118,14 @@ function renderHistory(){
  visible.forEach((g,i)=>{
   const [slug,n,d,l,score,q,u,m,s,fd,cd,tip,reportPath]=g;
   const tr=document.createElement("tr");
-  tr.innerHTML='<td>'+(i+1)+'</td><td>'+d+'</td><td>'+i18n.match(n,c)+'</td><td>'+q+'</td><td>'+u+'</td><td class="'+(s==="won"?"win":"loss")+' ch" data-fixed="'+delta(fd)+'" data-compound="'+delta(cd)+'">'+delta(mode==="fixed"?fd:cd)+'</td><td><span class="status '+(s==="won"?"win":"loss")+'">'+(s==="won"?t.won:t.lost)+'</span></td><td><button type="button" class="detail-btn" data-target="tip-detail-'+i+'">'+t.details+'</button></td>';
+  const who=selected===ALL?'<small style="display:block;color:#a4bdcd">'+escapeHtml(nameFor(tipperOf(g)))+"</small>":"";
+  tr.innerHTML='<td>'+(i+1)+'</td><td>'+escapeHtml(d)+'</td><td>'+escapeHtml(i18n.match(n,c))+who+'</td><td>'+escapeHtml(q)+'</td><td>'+escapeHtml(u)+'</td><td class="'+(s==="won"?"win":"loss")+' ch" data-fixed="'+delta(fd)+'" data-compound="'+delta(cd)+'">'+delta(mode==="fixed"?fd:cd)+'</td><td><span class="status '+(s==="won"?"win":"loss")+'">'+(s==="won"?t.won:t.lost)+'</span></td><td><button type="button" class="detail-btn" data-target="tip-detail-'+i+'">'+t.details+'</button></td>';
   tb.appendChild(tr);
   const rr=document.createElement("tr");rr.id="tip-detail-"+i;rr.className="detail-row";
   const autoId=String(reportPath||"").startsWith("__auto__:")?String(reportPath).slice(9):"";
   const knownId=autoId||Object.keys(knownIdToSlug).find(id=>knownIdToSlug[id]===slug)||"";
   const reportHref=knownId&&reviewedIds.has(knownId)?("/"+c+"/tipps/ergebnis/"+encodeURIComponent(knownId)+"/"):autoId?("/"+c+"/tipps/bericht/?id="+encodeURIComponent(autoId)):(reportPath||("../tipps/"+slug+"/"));
-  rr.innerHTML='<td colspan="8"><div class="detail-box"><div class="detail-grid"><div class="detail-item"><span>'+t.league+'</span><strong>'+i18n.league(l,c)+'</strong></div><div class="detail-item"><span>'+t.market+'</span><strong>'+i18n.market(m,c)+'</strong></div><div class="detail-item"><span>'+t.tip+'</span><strong>'+i18n.selection(tip[c]||tip.de,c,knownId)+'</strong></div><div class="detail-item"><span>'+t.stake+'</span><strong>'+u+' Units</strong></div></div><div class="detail-copy">'+i18n.selection(tip[c]||tip.de,c,knownId)+' · '+score+'</div><a class="report-link" href="'+reportHref+'">'+t.report+'</a></div></td>';
+  rr.innerHTML='<td colspan="8"><div class="detail-box"><div class="detail-grid"><div class="detail-item"><span>'+t.league+'</span><strong>'+escapeHtml(i18n.league(l,c))+'</strong></div><div class="detail-item"><span>'+t.market+'</span><strong>'+escapeHtml(i18n.market(m,c))+'</strong></div><div class="detail-item"><span>'+t.tip+'</span><strong>'+escapeHtml(i18n.selection(tip[c]||tip.de,c,knownId))+'</strong></div><div class="detail-item"><span>'+t.stake+'</span><strong>'+u+' Units</strong></div></div><div class="detail-copy">'+escapeHtml(i18n.selection(tip[c]||tip.de,c,knownId))+' · '+escapeHtml(score)+'</div><a class="report-link" href="'+escapeHtml(reportHref)+'">'+t.report+'</a></div></td>';
   if(reportPath==="__none__"){const a=rr.querySelector(".report-link");if(a){a.removeAttribute("href");a.textContent=pendingText;a.classList.add("report-pending");a.setAttribute("aria-disabled","true")}}
   tb.appendChild(rr);
  });
@@ -146,16 +165,16 @@ function drawGrid(scale){
  }
 }
 function render(){
- const a=model[mode],isWeekly=selected===AI_WEEKLY,color=isWeekly?"#cfff22":selected==="Martin"?"#1687ff":"#1fe28f";
+ const a=model[mode],isWeekly=selected===AI_WEEKLY,isAll=selected===ALL,color=isAll||isWeekly?"#cfff22":selected==="ADM-002"?"#1687ff":"#1fe28f";
  nPoints=a.length;const scale=scaleFor(a),y=scale.y;
  drawGrid(scale);
- document.getElementById("lineBlue").setAttribute("d",selected==="Martin"?path(a,y):"");
- document.getElementById("lineGreen").setAttribute("d",selected==="Frank"?path(a,y):"");
+ document.getElementById("lineBlue").setAttribute("d",!isAll&&!isWeekly&&selected==="ADM-002"?path(a,y):"");
+ document.getElementById("lineGreen").setAttribute("d",!isAll&&!isWeekly&&selected!=="ADM-002"?path(a,y):"");
  // The former yellow combined series and combined area are deliberately removed.
- document.getElementById("lineTotal").setAttribute("d",isWeekly?path(a,y):"");
+ document.getElementById("lineTotal").setAttribute("d",isWeekly||isAll?path(a,y):"");
  document.getElementById("areaTotal").setAttribute("d","");
  ["pointsBlue","pointsGreen","pointsTotal"].forEach(id=>document.getElementById(id).innerHTML="");
- const dots=document.getElementById(isWeekly?"pointsTotal":selected==="Martin"?"pointsBlue":"pointsGreen");
+ const dots=document.getElementById(isWeekly||isAll?"pointsTotal":selected==="ADM-002"?"pointsBlue":"pointsGreen");
  a.forEach((v,i)=>dots.appendChild(mk("circle",{cx:x(i),cy:y(v),r:i===a.length-1?6:4,fill:color,class:"dot "+(i===a.length-1?"last":"")})));
  labels.innerHTML="";
  const xx=x(a.length-1)+16,yy=y(a.at(-1))-4;
@@ -164,22 +183,46 @@ function render(){
  document.querySelector("[data-current]").textContent=money(a.at(-1));
  document.querySelector("[data-gain]").textContent=delta(a.at(-1)-1000);
  document.querySelector("[data-gain]").classList.toggle("positive",a.at(-1)>=1000);
- document.querySelector("[data-note]").textContent=isWeekly?WEEKLY_STAKE_NOTE:(mode==="fixed"?t.fixedNote:t.compoundNote);
- document.querySelector("[data-disc]").textContent=isWeekly?WEEKLY_STAKE_NOTE:(mode==="fixed"?t.df:t.dc);
+ document.querySelector("[data-note]").textContent=isWeekly?WEEKLY_STAKE_NOTE:(mode==="fixed"?t.fixedNote:t.compoundNote)+(isAll&&mode==="compound"?" "+overallNote:"");
+ document.querySelector("[data-disc]").textContent=isWeekly?WEEKLY_STAKE_NOTE:(mode==="fixed"?t.df:t.dc)+(isAll&&mode==="compound"?" "+overallNote:"");
  document.querySelectorAll(".ch").forEach(e=>e.textContent=e.dataset[mode]);
  document.querySelectorAll(".mode-btn").forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
 }
-function chooseTipper(name){
- selected=name;const weekly=selected===AI_WEEKLY;if(weekly)mode="fixed";visible=G.filter(r=>tipperOf(r)===selected);model=calcTipperModel(visible,weekly);const cb=document.querySelector('[data-mode="compound"]');cb.hidden=weekly;cb.disabled=weekly;
+function chooseTipper(key){
+ selected=key===ALL||key===AI_WEEKLY||roster.has(key)?key:ALL;
+ const weekly=selected===AI_WEEKLY,all=selected===ALL;if(weekly)mode="fixed";
+ visible=all?G:G.filter(r=>tipperOf(r)===selected);model=calcTipperModel(visible,weekly);
+ const cb=document.querySelector('[data-mode="compound"]');cb.hidden=weekly;cb.disabled=weekly;
  picker.querySelectorAll(".tipper-tab").forEach(btn=>{const active=btn.dataset.tipper===selected;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});
- picker.querySelector(".tipper-pause").hidden=selected!=="Frank";picker.querySelector("[data-weekly-stake]").hidden=!weekly;document.querySelector("[data-chart-lead]").textContent=weekly?WEEKLY_STAKE_NOTE:U.chart;
- document.querySelector("[data-chart-title]").textContent=t.chart+" · "+selected;
+ dropdown.value=roster.has(selected)?selected:"";
+ picker.querySelector("[data-weekly-stake]").hidden=!weekly;
+ document.querySelector("[data-chart-lead]").textContent=weekly?WEEKLY_STAKE_NOTE:all?overallLead:U.chart;
+ document.querySelector("[data-chart-title]").textContent=(all?overallLabel:t.chart+" · "+nameFor(selected));
  document.querySelector("[data-count]").textContent=visible.length;
  const latest=visible.length?visible[visible.length-1][2]:"—";
- document.querySelector("[data-facts]").innerHTML=(weekly?[t.facts[0],WEEKLY_STAKE_NOTE,U.last+": "+latest]:[...t.facts.slice(0,3),U.last+": "+latest]).map(s=>'<span class="fact">'+s+"</span>").join("");
+ document.querySelector("[data-facts]").innerHTML=(weekly?[t.facts[0],WEEKLY_STAKE_NOTE,U.last+": "+latest]:[...t.facts.slice(0,3),U.last+": "+latest]).map(s=>'<span class="fact">'+escapeHtml(s)+"</span>").join("");
  renderHistory();render();
 }
 picker.querySelectorAll(".tipper-tab").forEach(btn=>btn.addEventListener("click",()=>chooseTipper(btn.dataset.tipper)));
-document.querySelectorAll(".mode-btn").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;mode=btn.dataset.mode;render()}));
-chooseTipper("Martin");
+dropdown.addEventListener("change",()=>chooseTipper(dropdown.value||ALL));
+document.querySelectorAll(".mode-btn").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled||signature===null)return;mode=btn.dataset.mode;render()}));
+const statsSections=[...document.querySelectorAll(".chart-card,.kpis,.history,[data-disc]")];
+for(const el of statsSections)el.hidden=true;
+let busy=false;
+async function refresh(){
+ if(busy)return;busy=true;
+ try{
+  const rr=await fetch(LIVE_RESULTS_URL,{cache:"no-store"});if(!rr.ok)throw Error("HTTP "+rr.status);
+  const data=await rr.json(),next=JSON.stringify([data.results,data.tipsters]);if(next!==signature){
+   const normalized=normalizeSnapshot(data);roster=normalized.names;G=normalized.out;buildMenu();chooseTipper(selected);signature=next;
+  }
+  for(const el of statsSections)el.hidden=false;statusLine.hidden=true;
+ }catch(e){
+  statusLine.textContent=signature===null?errorLabel:staleLabel;statusLine.hidden=false;
+  console.warn("Statistics refresh unavailable",e);
+ }finally{busy=false;}
+}
+await refresh();
+setInterval(refresh,30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
 })();
