@@ -68,6 +68,8 @@
 <script>
 const WEBINAR_TIMEZONE='Europe/Berlin';
 const WEBINAR_HOUR=20;
+// Der kurze Trailer darf nur im Startfenster laufen, niemals den ganzen Abend.
+const TRAILER_WINDOW_MS=60*1000;
 
 const d=document.getElementById('days'),h=document.getElementById('hours'),m=document.getElementById('minutes'),s=document.getElementById('seconds'),status=document.getElementById('status');
 const startText=document.getElementById('startText');
@@ -114,22 +116,19 @@ function epochForZonedTime(year,month,day,hour,minute,second,timeZone){
   return ts;
 }
 
-function getWebinarTarget(){
-  const now=new Date();
+function getWebinarTarget(now=new Date()){
   const p=zonedParts(now,WEBINAR_TIMEZONE);
   const calendarDate=new Date(Date.UTC(p.year,p.month-1,p.day));
   const weekday=calendarDate.getUTCDay(); // Sonntag=0 ... Donnerstag=4
-  let daysAhead=(4-weekday+7)%7;
-
-  // Donnerstags bleibt der aktuelle Termin bis Mitternacht aktiv. So startet
-  // das Video auch nach einem Reload direkt nach 20:00 Uhr weiterhin korrekt.
-  if(weekday===4)daysAhead=0;
-
-  const targetDate=new Date(Date.UTC(p.year,p.month-1,p.day+daysAhead));
-  const year=targetDate.getUTCFullYear();
-  const month=targetDate.getUTCMonth()+1;
-  const day=targetDate.getUTCDate();
-  return epochForZonedTime(year,month,day,WEBINAR_HOUR,0,0,WEBINAR_TIMEZONE);
+  const daysAhead=(4-weekday+7)%7;
+  const targetForOffset=offset=>{
+    const date=new Date(Date.UTC(p.year,p.month-1,p.day+offset));
+    return epochForZonedTime(date.getUTCFullYear(),date.getUTCMonth()+1,date.getUTCDate(),WEBINAR_HOUR,0,0,WEBINAR_TIMEZONE);
+  };
+  const target=targetForOffset(daysAhead);
+  return now.getTime()>=target+TRAILER_WINDOW_MS
+    ? targetForOffset(daysAhead+7)
+    : target;
 }
 
 function updateStartLabel(){
@@ -320,21 +319,37 @@ async function startMusic(){
   await syncMusicToWebinar();
 }
 
+function trailerWindowActive(start=webinarStart){
+  const now=Date.now();
+  return switched&&webinarStart===start&&now>=start&&now<start+TRAILER_WINDOW_MS;
+}
+
+let trailerPlayPending=false;
 async function ensureTrailerPlaying(){
-  if(video.ended || !video.paused)return;
-  if(!soundAttempted){
-    soundAttempted=true;
-    video.muted=false;
-    try{await video.play();return;}catch(e){}
-  }
-  video.muted=true;
+  if(!trailerWindowActive()||video.ended||!video.paused||trailerPlayPending)return;
+  const activeStart=webinarStart;
+  trailerPlayPending=true;
   try{
-    await video.play();
-    soundBtn.style.display='block';
-  }catch(e){}
+    if(!soundAttempted){
+      soundAttempted=true;
+      video.muted=false;
+      try{await video.play();return;}catch(e){}
+    }
+    if(!trailerWindowActive(activeStart))return;
+    video.muted=true;
+    try{
+      await video.play();
+      if(trailerWindowActive(activeStart))soundBtn.style.display='block';
+    }catch(e){}
+  }finally{
+    trailerPlayPending=false;
+  }
 }
 
 async function startTrailer(){
+  const now=Date.now();
+  if(now<webinarStart)return;
+  if(now>=webinarStart+TRAILER_WINDOW_MS){tick();return}
   if(!switched){
     switched=true;
     stopMusic(true);
@@ -346,13 +361,36 @@ async function startTrailer(){
 }
 
 function scheduleExactStart(){
-  if(exactStartTimer)clearTimeout(exactStartTimer);
+  if(exactStartTimer!==null)clearTimeout(exactStartTimer);
+  exactStartTimer=null;
   const delay=webinarStart-Date.now();
-  if(delay<=0){startTrailer();return}
-  exactStartTimer=setTimeout(startTrailer,delay);
+  if(delay>0)exactStartTimer=setTimeout(tick,delay);
 }
 
+function resetForNextWebinar(){
+  const expiredStart=webinarStart;
+  switched=false;
+  soundAttempted=false;
+  video.pause();
+  try{video.currentTime=0}catch(e){}
+  video.muted=false;
+  soundBtn.style.display='none';
+  videoStage.style.display='none';
+  countdownStage.style.display='';
+  stopMusic(true);
+  webinarStart=getWebinarTarget(new Date(Math.max(Date.now(),expiredStart+TRAILER_WINDOW_MS)));
+  updateStartLabel();
+  scheduleExactStart();
+}
+
+// Reguläres Trailerende: sofort zum Countdown des nächsten Termins wechseln.
+// Fallback: auch bei blockiertem Autoplay, Fehlern oder inaktiven Tabs ablaufen.
+video.addEventListener('ended',()=>{
+  if(switched){resetForNextWebinar();tick()}
+});
+
 function tick(){
+  if(Date.now()>=webinarStart+TRAILER_WINDOW_MS)resetForNextWebinar();
   let x=webinarStart-Date.now();
   if(x<=0){
     d.textContent=h.textContent=m.textContent=s.textContent='00';
@@ -383,8 +421,10 @@ btn.addEventListener('click',async()=>{
 });
 
 soundBtn.addEventListener('click',async()=>{
+  if(!trailerWindowActive()){tick();return}
+  const activeStart=webinarStart;
   video.muted=false;
-  try{await video.play();soundBtn.style.display='none'}catch(e){}
+  try{await video.play();if(trailerWindowActive(activeStart))soundBtn.style.display='none'}catch(e){}
 });
 </script>
 
