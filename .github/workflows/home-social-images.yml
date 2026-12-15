@@ -1,0 +1,72 @@
+name: BetInsight home social images optimization
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/home-social-images.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: betinsight-home-social-images
+  cancel-in-progress: false
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check 'Pillow>=10,<13'
+      - name: Optimize and validate all 16 uploaded images
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          from io import BytesIO
+          langs = ('de','en','es','pt','it','fr','nl','zh-tw')
+          root = Path('assets/social')
+          original_total = 0
+          optimized_total = 0
+          pending = []
+          for prefix, dims, limit in [('og',(1200,630),450000), ('social',(1080,1080),650000)]:
+              for lang in langs:
+                  path = root / f'{prefix}-betinsight-{lang}.jpg'
+                  old = path.read_bytes()
+                  original_total += len(old)
+                  with Image.open(BytesIO(old)) as source:
+                      if source.format == 'JPEG' and source.size == dims and len(old) <= limit:
+                          data = old
+                      else:
+                          im = ImageOps.fit(source.convert('RGB'), dims, method=Image.Resampling.LANCZOS)
+                          for quality in range(90, 49, -5):
+                              out = BytesIO()
+                              im.save(out, format='JPEG', quality=quality, optimize=True, progressive=False, subsampling=0)
+                              data = out.getvalue()
+                              if len(data) <= limit:
+                                  break
+                  with Image.open(BytesIO(data)) as check:
+                      assert check.format == 'JPEG' and check.size == dims and len(data) <= limit, path
+                      check.verify()
+                  pending.append((path,data))
+                  optimized_total += len(data)
+                  print(f'{path}: {len(old)} -> {len(data)} bytes; JPEG {dims}')
+          for path,data in pending:
+              path.write_bytes(data)
+          print(f'Total {original_total} -> {optimized_total} bytes; static website assets only')
+          PY
+      - name: Commit optimized images only
+        run: |
+          set -euo pipefail
+          git config user.name 'BetInsight Social Assets'
+          git config user.email 'actions@github.com'
+          git add assets/social/og-betinsight-*.jpg assets/social/social-betinsight-*.jpg
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m 'assets: optimize 16 BetInsight social images as correctly sized JPEGs'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
