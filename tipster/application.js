@@ -149,6 +149,162 @@ const local={
     "path": "您的申請方式"
   }
 };
+const comparison={
+  "de": {
+    "summary": "Kategorien vergleichen",
+    "features": "Möglichkeiten",
+    "communityShort": "Community",
+    "partnerShort": "Partner",
+    "professionalShort": "Professional",
+    "profile": "Kostenlose Bewerbung, Profil & Gratis-Tipps",
+    "referral": "Follower, Statistik & Referral-Verdienst",
+    "earn": "Geld verdienen mit Units¹",
+    "paid": "Kostenpflichtige Tipps",
+    "subscription": "Eigenes kostenpflichtiges Abo",
+    "individual": "Individuelle Kooperation",
+    "qualified": "Nach Qualifikation",
+    "share": "50 % vom Nettotippumsatz²",
+    "unitNote": "Units sind die interne Währung von BetInsight. Nach Freischaltung können dich Leser freiwillig mit gekauften oder freigegebenen verdienten Units unterstützen. Diese kannst du nach den Bedingungen der Wechselstube verkaufen oder auf der Plattform verwenden.",
+    "terms": "² Vergütung nach Prüfung und Vertrag; keine garantierten Einnahmen.",
+    "communityHelp": "Teile kostenlose Tipps, gewinne Follower und verdiene Referral-Units nach den geltenden Regeln. Leser können dich nach Freischaltung auch mit Units unterstützen.",
+    "notice": "Wähle die Kategorie, die zu dir passt. Die Vergütung richtet sich nach Qualifikation, Vertrag und Nutzung."
+  },
+  "en": {
+    "summary": "Compare categories",
+    "features": "Features",
+    "communityShort": "Community",
+    "partnerShort": "Partner",
+    "professionalShort": "Professional",
+    "profile": "Free application, profile & free tips",
+    "referral": "Followers, statistics & referral earnings",
+    "earn": "Earn money with Units¹",
+    "paid": "Paid tips",
+    "subscription": "Own paid subscription",
+    "individual": "Individual cooperation",
+    "qualified": "After qualification",
+    "share": "50% of net tip revenue²",
+    "unitNote": "Units are BetInsight’s internal currency. Once the feature is enabled, readers can voluntarily support you with purchased or released earned Units. You can sell eligible Units under the exchange rules or use them on the platform.",
+    "terms": "² Compensation after review and contract; no guaranteed earnings.",
+    "communityHelp": "Share free tips, gain followers and earn referral Units under the applicable rules. Once enabled, readers can also support you with Units.",
+    "notice": "Choose the category that suits you. Compensation depends on qualification, contract and usage."
+  },
+  "es": {
+    "summary": "Comparar categorías",
+    "features": "Funciones",
+    "communityShort": "Comunidad",
+    "partnerShort": "Asociado",
+    "professionalShort": "Profesional",
+    "profile": "Solicitud, perfil y pronósticos gratuitos",
+    "referral": "Seguidores, estadísticas e ingresos por referidos",
+    "earn": "Ganar dinero con Units¹",
+    "paid": "Pronósticos de pago",
+    "subscription": "Suscripción de pago propia",
+    "individual": "Colaboración individual",
+    "qualified": "Tras cumplir requisitos",
+    "share": "50 % de ingresos netos por pronósticos²",
+    "unitNote": "Las Units son la moneda interna de BetInsight. Una vez habilitada la función, los lectores podrán apoyarte voluntariamente con Units compradas o ganadas y liberadas. Puedes vender las Units aptas según las reglas del mercado o utilizarlas en la plataforma.",
+    "terms": "² Remuneración tras revisión y contrato; sin ingresos garantizados.",
+    "communityHelp": "Comparte pronósticos gratuitos, gana seguidores y obtén Units por referidos según las reglas vigentes. Una vez habilitada la función, los lectores también podrán apoyarte con Units.",
+    "notice": "Elige la categoría que más te convenga. La remuneración depende de los requisitos, el contrato y el uso."
+  },
+  "pt": {
+    "summary": "Comparar categorias",
+    "features": "Recursos",
+    "communityShort": "Comunidade",
+    "partnerShort": "Parceiro",
+    "professionalShort": "Profissional",
+    "profile": "Inscrição, perfil e palpites gratuitos",
+    "referral": "Seguidores, estatísticas e ganhos por indicação",
+    "earn": "Ganhar dinheiro com Units¹",
+    "paid": "Palpites pagos",
+    "subscription": "Assinatura paga própria",
+    "individual": "Colaboração individual",
+    "qualified": "Após qualificação",
+    "share": "50% da receita líquida dos palpites²",
+    "unitNote": "Units são a moeda interna da BetInsight. Depois de habilitado o recurso, leitores poderão apoiar você voluntariamente com Units compradas ou ganhas e liberadas. Você pode vender Units elegíveis conforme as regras do mercado ou usá-las na plataforma.",
+    "terms": "² Remuneração após avaliação e contrato; sem ganhos garantidos.",
+    "communityHelp": "Compartilhe palpites gratuitos, ganhe seguidores e receba Units de indicação conforme as regras vigentes. Após a habilitação, leitores também poderão apoiar você com Units.",
+    "notice": "Escolha a categoria que mais combina com você. A remuneração depende da qualificação, do contrato e do uso."
+  },
+  "it": {
+    "summary": "Confronta le categorie",
+    "features": "Funzionalità",
+    "communityShort": "Community",
+    "partnerShort": "Partner",
+    "professionalShort": "Professionista",
+    "profile": "Candidatura, profilo e pronostici gratuiti",
+    "referral": "Follower, statistiche e guadagni da referral",
+    "earn": "Guadagnare con le Units¹",
+    "paid": "Pronostici a pagamento",
+    "subscription": "Abbonamento a pagamento proprio",
+    "individual": "Collaborazione individuale",
+    "qualified": "Dopo la qualificazione",
+    "share": "50% dei ricavi netti dei pronostici²",
+    "unitNote": "Le Units sono la valuta interna di BetInsight. Una volta attivata la funzione, i lettori potranno sostenerti volontariamente con Units acquistate o guadagnate e sbloccate. Puoi vendere le Units idonee secondo le regole del mercato o usarle sulla piattaforma.",
+    "terms": "² Compenso dopo verifica e contratto; nessun guadagno garantito.",
+    "communityHelp": "Condividi pronostici gratuiti, ottieni follower e guadagna Units referral secondo le regole vigenti. Dopo l’attivazione, i lettori potranno sostenerti anche con le Units.",
+    "notice": "Scegli la categoria adatta a te. Il compenso dipende dalla qualificazione, dal contratto e dall’utilizzo."
+  },
+  "fr": {
+    "summary": "Comparer les catégories",
+    "features": "Fonctionnalités",
+    "communityShort": "Communauté",
+    "partnerShort": "Partenaire",
+    "professionalShort": "Professionnel",
+    "profile": "Candidature, profil et pronostics gratuits",
+    "referral": "Abonnés, statistiques et gains de parrainage",
+    "earn": "Gagner de l’argent avec les Units¹",
+    "paid": "Pronostics payants",
+    "subscription": "Abonnement payant personnel",
+    "individual": "Collaboration individuelle",
+    "qualified": "Après qualification",
+    "share": "50 % des recettes nettes des pronostics²",
+    "unitNote": "Les Units sont la monnaie interne de BetInsight. Une fois la fonction activée, les lecteurs pourront vous soutenir volontairement avec des Units achetées ou gagnées et débloquées. Vous pouvez vendre les Units admissibles selon les règles du marché ou les utiliser sur la plateforme.",
+    "terms": "² Rémunération après examen et contrat ; aucun revenu garanti.",
+    "communityHelp": "Partagez des pronostics gratuits, gagnez des abonnés et des Units de parrainage selon les règles en vigueur. Après activation, les lecteurs pourront aussi vous soutenir avec des Units.",
+    "notice": "Choisissez la catégorie qui vous convient. La rémunération dépend de la qualification, du contrat et de l’utilisation."
+  },
+  "nl": {
+    "summary": "Categorieën vergelijken",
+    "features": "Mogelijkheden",
+    "communityShort": "Community",
+    "partnerShort": "Partner",
+    "professionalShort": "Professional",
+    "profile": "Gratis aanmelding, profiel en gratis tips",
+    "referral": "Volgers, statistieken en referral-inkomsten",
+    "earn": "Geld verdienen met Units¹",
+    "paid": "Betaalde tips",
+    "subscription": "Eigen betaald abonnement",
+    "individual": "Individuele samenwerking",
+    "qualified": "Na kwalificatie",
+    "share": "50% van de netto-omzet uit tips²",
+    "unitNote": "Units zijn de interne valuta van BetInsight. Zodra de functie actief is, kunnen lezers je vrijwillig steunen met gekochte of vrijgegeven verdiende Units. Je kunt toegestane Units volgens de regels van de marktplaats verkopen of op het platform gebruiken.",
+    "terms": "² Vergoeding na beoordeling en contract; geen gegarandeerde inkomsten.",
+    "communityHelp": "Deel gratis tips, krijg volgers en verdien referral-Units volgens de geldende regels. Na activering kunnen lezers je ook met Units steunen.",
+    "notice": "Kies de categorie die bij je past. De vergoeding hangt af van kwalificatie, contract en gebruik."
+  },
+  "zh-tw": {
+    "summary": "比較類別",
+    "features": "功能",
+    "communityShort": "社群",
+    "partnerShort": "合作",
+    "professionalShort": "專業",
+    "profile": "免費申請、個人檔案及免費分析",
+    "referral": "追蹤者、統計及推薦收益",
+    "earn": "透過 Units 賺取收入¹",
+    "paid": "付費分析",
+    "subscription": "自有付費訂閱",
+    "individual": "個別合作",
+    "qualified": "符合資格後",
+    "share": "分析淨收入的 50%²",
+    "unitNote": "Units 是 BetInsight 的平台內部貨幣。功能啟用後，讀者可以自願使用已購買或已解鎖的獎勵 Units 支持你。符合條件的 Units 可依交易市場規則出售，或在平台上使用。",
+    "terms": "² 通過審核及簽約後適用；不保證收益。",
+    "communityHelp": "分享免費分析、累積追蹤者，並依現行規則獲得推薦 Units。功能啟用後，讀者亦可使用 Units 支持你。",
+    "notice": "選擇適合你的類別。報酬取決於資格、合約及使用情況。"
+  }
+};
+for(const [lang,copy] of Object.entries(comparison)){local[lang].communityHelp=copy.communityHelp;local[lang].notice=copy.notice;}
+const compareTxt=k=>(comparison[i18n?.lang]||comparison.de)[k]||comparison.de[k];
 const txt=k=>(local[i18n?.lang]||local.de)[k]||local.de[k];
 let category='';
 const el=(tag,attrs={},value='')=>{const node=document.createElement(tag);for(const [key,v] of Object.entries(attrs))node.setAttribute(key,v);if(value)node.textContent=value;return node};
@@ -159,12 +315,21 @@ const style=el('style',{},`
 .tipster-help{position:relative;flex:none}.tipster-help button{border:1px solid #abc8de;border-radius:50%;width:1.6rem;height:1.6rem;color:#e8faff;background:transparent;font-weight:bold;cursor:pointer;padding:0}.tipster-help button:focus-visible{outline:2px solid #40e4cd}
 .tipster-tooltip{display:none;position:absolute;z-index:20;top:calc(100% + .5rem);right:0;width:min(260px,70vw);max-width:calc(100vw - 3rem);background:#0c1c2e;color:#e6f6ff;border:1px solid #4e7187;border-radius:10px;padding:.75rem;box-shadow:0 8px 32px #0007;line-height:1.45;font-size:.88rem}.tipster-help:hover .tipster-tooltip,.tipster-help:focus-within .tipster-tooltip,.tipster-help.open .tipster-tooltip{display:block}
 .tipster-path-note{margin-top:.9rem;line-height:1.55;color:#b9d1df}.tipster-path-status{font-weight:600}.tipster-path [hidden],#application [hidden]{display:none!important}.tipster-extra{margin-top:.25rem}.tipster-path input:focus-visible{outline:2px solid #40e4cd}
+.tipster-compare{margin:.85rem 0 0;background:#112337;border:1px solid #395469;border-radius:12px;color:#eff6ff}.tipster-compare summary{cursor:pointer;font-weight:700;padding:.85rem 1rem;color:#70e8d6}.tipster-compare summary:focus-visible{outline:2px solid #40e4cd;outline-offset:3px}.tipster-compare-content{padding:0 .85rem .9rem}.tipster-compare-scroll{overflow-x:auto}.tipster-compare table{width:100%;border-collapse:collapse;font-size:.83rem;line-height:1.4;min-width:400px}.tipster-compare th,.tipster-compare td{border-bottom:1px solid #395469;padding:.6rem .4rem;text-align:center;overflow-wrap:anywhere}.tipster-compare th:first-child{text-align:left;width:40%}.tipster-compare th[scope=row]{font-weight:500}.tipster-compare .yes{color:#70e8d6;font-weight:700}.tipster-compare .no{color:#9bb0be}.tipster-compare p{color:#c2d5e2;font-size:.82rem;line-height:1.5;margin:.8rem 0 0}
 @media(max-width:730px){.tipster-path-grid{grid-template-columns:1fr}.tipster-tooltip{position:static;width:100%;max-width:100%;margin-top:.4rem}.tipster-mode:has(.tipster-help.open){flex-wrap:wrap}.tipster-help.open{width:100%}}
 `);document.head.append(style);
 const picker=el('fieldset',{class:'tipster-path',id:'category-picker',disabled:''});
 const legend=el('legend');picker.append(legend);const cards=el('div',{class:'tipster-path-grid'});picker.append(cards);
 const controls={};
 for(const key of categories){const card=el('div',{class:'tipster-mode'}),label=el('label',{for:'category-'+key}),radio=el('input',{type:'radio',name:'category',id:'category-'+key,value:key,required:''}),title=el('span'),help=el('div',{class:'tipster-help'}),button=el('button',{type:'button','aria-describedby':'help-'+key,'aria-expanded':'false'},'?'),bubble=el('div',{id:'help-'+key,class:'tipster-tooltip',role:'tooltip'});label.append(radio,title);help.append(button,bubble);card.append(label,help);cards.append(card);controls[key]={radio,title,button,bubble,help};button.addEventListener('click',()=>{const next=!help.classList.contains('open');for(const c of Object.values(controls)){c.help.classList.remove('open');c.button.setAttribute('aria-expanded','false')}help.classList.toggle('open',next);button.setAttribute('aria-expanded',String(next))});radio.addEventListener('change',()=>{category=key;syncCategory()});}
+const detail=el('details',{class:'tipster-compare'}),summary=el('summary'),compareBody=el('div',{class:'tipster-compare-content'}),scroll=el('div',{class:'tipster-compare-scroll',tabindex:'0'}),table=el('table'),thead=el('thead'),tbody=el('tbody'),unitNote=el('p'),terms=el('p');scroll.append(table);table.append(thead,tbody);compareBody.append(scroll,unitNote,terms);detail.append(summary,compareBody);picker.append(detail);
+const compareRows=[['profile',true,true,true],['referral',true,true,true],['earn',true,true,true],['paid',false,'share','share'],['subscription',false,'qualified','qualified'],['individual',false,false,true]];
+function renderCompare(){
+ summary.textContent=compareTxt('summary');scroll.setAttribute('aria-label',compareTxt('summary'));
+ const heading=el('tr');for(const k of ['features','communityShort','partnerShort','professionalShort'])heading.append(el('th',{scope:'col'},compareTxt(k)));thead.replaceChildren(heading);
+ tbody.replaceChildren(...compareRows.map(([label,...values])=>{const row=el('tr');row.append(el('th',{scope:'row'},compareTxt(label)));for(const val of values){const td=el('td',{},typeof val==='boolean'?(val?'✓':'—'):compareTxt(val));if(typeof val==='boolean')td.className=val?'yes':'no';row.append(td)}return row}));
+ unitNote.textContent='¹ '+compareTxt('unitNote');terms.textContent=compareTxt('terms');
+}
 const note=el('p',{class:'tipster-path-note'});picker.append(note);form.insertBefore(picker,fields);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const c of Object.values(controls)){c.help.classList.remove('open');c.button.setAttribute('aria-expanded','false')}});
 const otherCheck=sports.find(s=>s.value==='other');
@@ -173,7 +338,7 @@ const other=extra('otherSport',180);otherCheck.closest('fieldset').after(other.w
 const cooperation=extra('cooperation',600),roi=extra('roi',120);document.getElementById('message').closest('div').before(cooperation.wrap,roi.wrap);
 function reveal(x,on,required=false){x.wrap.hidden=!on;x.input.disabled=!on;x.input.required=on&&required}
 function syncCategory(){const comm=category==='community',pro=category==='professional';fields.disabled=!category;fields.hidden=!category;for(const id of ['experience','frequency','message'])document.getElementById(id).required=!comm;historyField.required=!comm&&!noHistory.checked;historyField.disabled=noHistory.checked;reveal(cooperation,pro);reveal(roi,pro);reveal(other,otherCheck.checked,true);note.textContent=category?txt(category+'Help'):txt('chooseFirst');}
-function localizePaths(){legend.textContent=txt('choose');for(const key of categories){const c=controls[key];c.title.textContent=txt(key);c.bubble.textContent=txt(key+'Help');c.button.setAttribute('aria-label',txt(key)+': '+txt(key+'Help'))}other.label.textContent=txt('other');cooperation.label.textContent=txt('cooperation');roi.label.textContent=txt('roi');document.querySelector('[data-i18n="tipster.heroLead"]').textContent=txt('hero');document.querySelector('[data-i18n="tipster.model"]').textContent=txt('model');document.querySelector('[data-i18n="tipster.formLead"]').textContent=txt('notice');syncCategory();}
+function localizePaths(){renderCompare();legend.textContent=txt('choose');for(const key of categories){const c=controls[key];c.title.textContent=txt(key);c.bubble.textContent=txt(key+'Help');c.button.setAttribute('aria-label',txt(key)+': '+txt(key+'Help'))}other.label.textContent=txt('other');cooperation.label.textContent=txt('cooperation');roi.label.textContent=txt('roi');document.querySelector('[data-i18n="tipster.heroLead"]').textContent=txt('hero');document.querySelector('[data-i18n="tipster.model"]').textContent=txt('model');document.querySelector('[data-i18n="tipster.formLead"]').textContent=txt('notice');syncCategory();}
 otherCheck.addEventListener('change',syncCategory);
 
 function syncSports(){sports[0].required=!sports.some(x=>x.checked);reveal(other,otherCheck.checked,true)}
