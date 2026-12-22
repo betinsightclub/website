@@ -25,6 +25,8 @@
 <link rel="alternate" hreflang="pt" href="https://betinsight.club/pt/">
 <link rel="alternate" hreflang="it" href="https://betinsight.club/it/">
 <link rel="alternate" hreflang="fr" href="https://betinsight.club/fr/">
+<link rel="alternate" hreflang="nl" href="https://betinsight.club/nl/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://betinsight.club/zh-tw/">
 <link rel="alternate" hreflang="x-default" href="https://betinsight.club/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BetInsight Club">
@@ -117,8 +119,7 @@
         params.delete("lang");
       }
 
-      const fallbackLanguage=(language==="nl"||language==="zh-tw")?"en":language;
-      if(language==="nl"||language==="zh-tw") params.set("lang",language);
+      const fallbackLanguage=language;
       const query = params.toString();
 
       const target =
@@ -168,8 +169,8 @@
       <a id="fallbackPt" href="./pt/">Português</a> ·
       <a id="fallbackIt" href="./it/">Italiano</a> ·
       <a id="fallbackFr" href="./fr/">Français</a> ·
-      <a href="./en/?lang=nl">Nederlands</a> ·
-      <a href="./en/?lang=zh-tw">繁體中文</a>
+      <a id="fallbackNl" href="./nl/">Nederlands</a> ·
+      <a id="fallbackZhTw" href="./zh-tw/">繁體中文</a>
     </nav>
   </main>
 
@@ -186,7 +187,7 @@
         (query ? "?" + query : "") +
         window.location.hash;
 
-      [["fallbackDe","de"],["fallbackEn","en"],["fallbackEs","es"],["fallbackPt","pt"],["fallbackIt","it"],["fallbackFr","fr"]].forEach(([id,lang]) => {
+      [["fallbackDe","de"],["fallbackEn","en"],["fallbackEs","es"],["fallbackPt","pt"],["fallbackIt","it"],["fallbackFr","fr"],["fallbackNl","nl"],["fallbackZhTw","zh-tw"]].forEach(([id,lang]) => {
         const el = document.getElementById(id);
         if (el) el.href = "./" + lang + "/" + suffix;
       });

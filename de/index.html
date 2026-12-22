@@ -21,6 +21,8 @@
   <link rel="alternate" hreflang="pt" href="https://betinsight.club/pt/">
   <link rel="alternate" hreflang="it" href="https://betinsight.club/it/">
   <link rel="alternate" hreflang="fr" href="https://betinsight.club/fr/">
+  <link rel="alternate" hreflang="nl" href="https://betinsight.club/nl/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://betinsight.club/zh-tw/">
   <link rel="alternate" hreflang="x-default" href="https://betinsight.club/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BetInsight Club">
@@ -860,8 +862,7 @@ function applyLang(lang){
     localStorage.setItem("betinsight-lang",lang);
   } catch(error) {}
   const u=new URL(location.href);
-  if(lang==="nl"||lang==="zh-tw") u.searchParams.set("lang",lang);
-  else u.searchParams.delete("lang");
+  u.searchParams.delete("lang");
   if(u.href!==location.href) history.replaceState(null,"",u);
 }
 
@@ -1056,7 +1057,7 @@ window.addEventListener("wheel",e=>{
 
 const qs=new URLSearchParams(location.search).get("lang");
 const pathLang=(location.pathname.split("/").filter(Boolean)[0]||"").toLowerCase();
-if(qs && ["de","en","es","pt","it","fr"].includes(qs) && qs!==pathLang){
+if(qs && ["de","en","es","pt","it","fr","nl","zh-tw"].includes(qs) && qs!==pathLang){
   const url=new URL("/"+qs+"/",location.origin);
   const params=new URLSearchParams(location.search);
   params.delete("lang");
@@ -1070,10 +1071,10 @@ try {
         localStorage.getItem("betinsight-lang") || "";
 } catch(error) {}
 const browser=(navigator.language||"de").toLowerCase();
-let initial=qs||(T[pathLang]?pathLang:"")||saved||(browser.startsWith("pt")?"pt":browser.startsWith("es")?"es":browser.startsWith("fr")?"fr":browser.startsWith("it")?"it":browser.startsWith("nl")?"nl":browser.startsWith("zh")?"zh-tw":browser.startsWith("en")?"en":"de");
+let initial=(T[qs]?qs:"")||(T[pathLang]?pathLang:"")||saved||(browser.startsWith("pt")?"pt":browser.startsWith("es")?"es":browser.startsWith("fr")?"fr":browser.startsWith("it")?"it":browser.startsWith("nl")?"nl":browser.startsWith("zh")?"zh-tw":browser.startsWith("en")?"en":"de");
 document.getElementById("langSelect").addEventListener("change", e=>{
   const next=e.target.value;
-  if(["de","en","es","pt","it","fr"].includes(next)){
+  if(["de","en","es","pt","it","fr","nl","zh-tw"].includes(next)){
     const url=new URL("/"+next+"/",location.origin);
     const params=new URLSearchParams(location.search);
     params.delete("lang");
