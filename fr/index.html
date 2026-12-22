@@ -538,7 +538,7 @@
       <div>
         <h2 class="footer-title" data-i18n="footerLegalTitle">Mentions légales</h2>
         <div class="footer-links">
-          <a href="/de/agb/" class="route-link" data-route="terms" data-i18n="footerTerms">CGV</a>
+          <a href="/fr/terms/" class="route-link" data-route="terms" data-i18n="footerTerms">CGV</a>
           <a href="/de/datenschutz/" class="route-link" data-route="privacy" data-i18n="footerPrivacy">Confidentialité</a>
           <a href="/de/impressum/" class="route-link" data-route="imprint" data-i18n="footerImprint">Mentions légales</a>
         </div>
@@ -846,7 +846,7 @@ function applyLang(lang){
     if(!r) return;
     const routeKey=a.dataset.route;
     const safeFallback=routeKey==="ads"?(lang==="en"?"/en/ads/":"/de/anzeigen/"):
-      routeKey==="terms"?"/de/agb/":
+      routeKey==="terms"?(lang==="de"?"/de/agb/":"/"+lang+"/terms/"):
       routeKey==="privacy"?"/de/datenschutz/":
       routeKey==="imprint"?"/de/impressum/":"";
     a.href=safeFallback||"/"+lang+"/"+r+"/";

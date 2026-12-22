@@ -7,7 +7,7 @@ const local={
   "de": {
     "choose": "Wähle deine Zusammenarbeit",
     "community": "Community-Tippgeber",
-    "communityHelp": "Kostenlose Tipps im Trainerprofil teilen, Follower und Statistik aufbauen. Referral-Units nach den bestehenden Regeln; freiwillige Unterstützung ist geplant.",
+    "communityHelp": "Teile kostenlose Beiträge, baue deine Statistik und Follower auf. Leser können dich freiwillig mit Units belohnen; Referral-Units nach den geltenden Regeln.",
     "professional": "Professioneller Tippgeber",
     "professionalHelp": "Veröffentliche nach Prüfung und Vertrag kostenpflichtige Tipps. Du erhältst 50 % des Nettotippumsatzes; ein eigenes kostenpflichtiges Abo ist nach Qualifikation möglich.",
     "other": "Sonstige Sportart(en)",
@@ -17,7 +17,7 @@ const local={
     "model": "Kostenlos starten. Als Professional kannst du nach Prüfung und Vertrag mit kostenpflichtigen Tipps 50 % des Nettotippumsatzes verdienen.",
     "category": "Kategorie",
     "chooseFirst": "Bitte wähle zuerst eine Kategorie.",
-    "notice": "Community-Unterstützung geplant; keine garantierten Einnahmen.",
+    "notice": "Freiwillige Belohnungen sind verfügbar. Keine garantierten Einnahmen.",
     "path": "Dein Bewerbungsweg",
     "eyebrow": "INTERNATIONALES TIPPGEBER-PROGRAMM",
     "benefitsTitle": "Deine Vorteile bei BetInsight",
@@ -29,7 +29,7 @@ const local={
   "en": {
     "choose": "Choose your collaboration",
     "community": "Community tipster",
-    "communityHelp": "Share free tips on your trainer profile and build followers and a track record. Referral Units under existing rules; voluntary support is planned.",
+    "communityHelp": "Share free posts, build your track record and followers. Readers can voluntarily reward you with Units; referral Units follow applicable rules.",
     "professional": "Professional tipster",
     "professionalHelp": "Offer paid tips after review and contract. Receive 50% of net tip revenue; your own paid subscription is available after qualification.",
     "other": "Other sport(s)",
@@ -39,7 +39,7 @@ const local={
     "model": "Start free. As a Professional, earn 50% of net tip revenue from paid tips after review and contract.",
     "category": "Category",
     "chooseFirst": "Please choose a category first.",
-    "notice": "Community support is planned; no guaranteed earnings.",
+    "notice": "Voluntary rewards are available. No guaranteed earnings.",
     "path": "Your application path",
     "eyebrow": "INTERNATIONAL TIPSTER PROGRAM",
     "benefitsTitle": "Your benefits at BetInsight",
@@ -51,7 +51,7 @@ const local={
   "es": {
     "choose": "Elige tu modalidad de colaboración",
     "community": "Pronosticador de la comunidad",
-    "communityHelp": "Comparte pronósticos gratuitos en tu perfil de entrenador y reúne seguidores e historial. Units de referidos según las reglas vigentes; apoyo voluntario previsto.",
+    "communityHelp": "Comparte publicaciones gratuitas, construye tu historial y gana seguidores. Los lectores pueden recompensarte voluntariamente con Units; Units de referidos según las reglas vigentes.",
     "professional": "Pronosticador profesional",
     "professionalHelp": "Ofrece pronósticos de pago tras revisión y contrato. Recibe el 50 % de los ingresos netos por pronósticos; suscripción de pago propia tras cumplir los requisitos.",
     "other": "Otro(s) deporte(s)",
@@ -61,7 +61,7 @@ const local={
     "model": "Empieza gratis. Como Profesional, recibe el 50 % de los ingresos netos por pronósticos de pago tras revisión y contrato.",
     "category": "Categoría",
     "chooseFirst": "Selecciona primero una categoría.",
-    "notice": "Apoyo comunitario previsto; sin ingresos garantizados.",
+    "notice": "Las recompensas voluntarias están disponibles. No se garantizan ingresos.",
     "path": "Tu modalidad de solicitud",
     "eyebrow": "PROGRAMA INTERNACIONAL DE PRONOSTICADORES",
     "benefitsTitle": "Tus ventajas en BetInsight",
@@ -73,7 +73,7 @@ const local={
   "pt": {
     "choose": "Escolha sua modalidade de colaboração",
     "community": "Analista da comunidade",
-    "communityHelp": "Compartilhe palpites gratuitos no perfil de treinador e desenvolva seguidores e histórico. Units de indicação conforme as regras atuais; apoio voluntário previsto.",
+    "communityHelp": "Compartilhe publicações gratuitas, desenvolva seu histórico e ganhe seguidores. Leitores podem recompensar você voluntariamente com Units; Units de indicação conforme as regras vigentes.",
     "professional": "Analista profissional",
     "professionalHelp": "Ofereça palpites pagos após avaliação e contrato. Receba 50% da receita líquida dos palpites; assinatura paga própria após qualificação.",
     "other": "Outro(s) esporte(s)",
@@ -83,7 +83,7 @@ const local={
     "model": "Comece gratuitamente. Como Profissional, receba 50% da receita líquida dos palpites pagos após avaliação e contrato.",
     "category": "Categoria",
     "chooseFirst": "Escolha uma categoria primeiro.",
-    "notice": "Apoio da comunidade previsto; sem ganhos garantidos.",
+    "notice": "Recompensas voluntárias disponíveis. Não há garantia de ganhos.",
     "path": "Sua modalidade de inscrição",
     "eyebrow": "PROGRAMA INTERNACIONAL DE ANALISTAS",
     "benefitsTitle": "Suas vantagens na BetInsight",
@@ -95,7 +95,7 @@ const local={
   "it": {
     "choose": "Scegli la modalità di collaborazione",
     "community": "Tipster della community",
-    "communityHelp": "Condividi pronostici gratuiti sul profilo allenatore, costruisci un seguito e uno storico. Units referral secondo le regole attuali; supporto volontario previsto.",
+    "communityHelp": "Condividi post gratuiti, costruisci uno storico e ottieni follower. I lettori possono ricompensarti volontariamente con Units; Units referral secondo le regole vigenti.",
     "professional": "Tipster professionista",
     "professionalHelp": "Offri pronostici a pagamento dopo verifica e contratto. Ricevi il 50% dei ricavi netti dei pronostici; abbonamento a pagamento proprio dopo la qualificazione.",
     "other": "Altro/i sport",
@@ -105,7 +105,7 @@ const local={
     "model": "Inizia gratuitamente. Come Professionista, ottieni il 50% dei ricavi netti dei pronostici a pagamento dopo verifica e contratto.",
     "category": "Categoria",
     "chooseFirst": "Prima seleziona una categoria.",
-    "notice": "Supporto della community previsto; nessun guadagno garantito.",
+    "notice": "Ricompense volontarie disponibili. Nessun guadagno garantito.",
     "path": "Il tuo percorso di candidatura",
     "eyebrow": "PROGRAMMA INTERNAZIONALE PER TIPSTER",
     "benefitsTitle": "I tuoi vantaggi su BetInsight",
@@ -117,7 +117,7 @@ const local={
   "fr": {
     "choose": "Choisissez votre collaboration",
     "community": "Pronostiqueur communautaire",
-    "communityHelp": "Publiez des pronostics gratuits sur votre profil d'entraîneur et développez vos abonnés et votre historique. Units de parrainage selon les règles actuelles ; soutien volontaire prévu.",
+    "communityHelp": "Partagez des publications gratuites, développez votre historique et vos abonnés. Les lecteurs peuvent vous récompenser volontairement avec des Units ; Units de parrainage selon les règles.",
     "professional": "Pronostiqueur professionnel",
     "professionalHelp": "Proposez des pronostics payants après examen et contrat. Recevez 50 % des recettes nettes des pronostics ; abonnement payant personnel après qualification.",
     "other": "Autre(s) sport(s)",
@@ -127,7 +127,7 @@ const local={
     "model": "Commencez gratuitement. En tant que Professionnel, recevez 50 % des recettes nettes des pronostics payants après examen et contrat.",
     "category": "Catégorie",
     "chooseFirst": "Choisissez d'abord une catégorie.",
-    "notice": "Soutien communautaire prévu ; aucun revenu garanti.",
+    "notice": "Récompenses volontaires disponibles. Aucun revenu garanti.",
     "path": "Votre parcours de candidature",
     "eyebrow": "PROGRAMME INTERNATIONAL DE PRONOSTIQUEURS",
     "benefitsTitle": "Vos avantages chez BetInsight",
@@ -139,7 +139,7 @@ const local={
   "nl": {
     "choose": "Kies je samenwerking",
     "community": "Community-tipgever",
-    "communityHelp": "Deel gratis tips op je trainersprofiel en bouw volgers en een statistiek op. Referral-Units volgens de huidige regels; vrijwillige steun is gepland.",
+    "communityHelp": "Deel gratis berichten, bouw je statistieken en volgers op. Lezers kunnen je vrijwillig belonen met Units; referral-Units volgens de geldende regels.",
     "professional": "Professionele tipgever",
     "professionalHelp": "Bied betaalde tips aan na beoordeling en contract. Ontvang 50% van de netto-omzet uit tips; een eigen betaald abonnement is mogelijk na kwalificatie.",
     "other": "Andere sport(en)",
@@ -149,7 +149,7 @@ const local={
     "model": "Begin gratis. Als Professional ontvang je na beoordeling en contract 50% van de netto-omzet uit betaalde tips.",
     "category": "Categorie",
     "chooseFirst": "Kies eerst een categorie.",
-    "notice": "Community-ondersteuning gepland; geen gegarandeerde inkomsten.",
+    "notice": "Vrijwillige beloningen zijn beschikbaar. Geen gegarandeerde inkomsten.",
     "path": "Je aanmeldroute",
     "eyebrow": "INTERNATIONAAL TIPGEVERSPROGRAMMA",
     "benefitsTitle": "Jouw voordelen bij BetInsight",
@@ -161,7 +161,7 @@ const local={
   "zh-tw": {
     "choose": "選擇合作方式",
     "community": "社群預測分析師",
-    "communityHelp": "在教練個人檔案免費分享分析，累積追蹤者與績效紀錄。推薦 Units 依現行規則取得；自願支持功能尚在規劃。",
+    "communityHelp": "免費分享貼文、累積績效及追蹤者。讀者可自願使用 Units 獎勵你；推薦 Units 依適用規則取得。",
     "professional": "專業預測分析師",
     "professionalHelp": "通過審核並簽約後提供付費分析，獲得分析淨收入的 50%；符合資格後可提供自己的付費訂閱。",
     "other": "其他運動項目",
@@ -171,7 +171,7 @@ const local={
     "model": "免費開始。專業分析師通過審核並簽約後，可獲付費分析淨收入的 50%。",
     "category": "類別",
     "chooseFirst": "請先選擇類別。",
-    "notice": "社群支持功能尚在規劃；不保證收入。",
+    "notice": "自願獎勵已開放。不保證收入。",
     "path": "您的申請方式",
     "eyebrow": "國際預測分析師計畫",
     "benefitsTitle": "你在 BetInsight 的優勢",
@@ -195,9 +195,9 @@ const comparison={
     "individual": "Individuelle Kooperation",
     "qualified": "Nach Qualifikation",
     "share": "50 % vom Nettotippumsatz²",
-    "unitNote": "Units sind die interne Währung von BetInsight. Nach Freischaltung können dich Leser freiwillig mit gekauften oder freigegebenen verdienten Units unterstützen. Diese kannst du nach den Bedingungen der Wechselstube verkaufen oder auf der Plattform verwenden.",
+    "unitNote": "Units sind digitale Nutzungsrechte in BetInsight. Leser können dich mit bestätigten Kauf- oder freigegebenen Referral-Units belohnen. Erhaltene Belohnungs-Units kannst du nach den Regeln der Wechselstube verkaufen oder für freigegebene Leistungen nutzen.",
     "terms": "² Vergütung nach Prüfung und Vertrag; keine garantierten Einnahmen.",
-    "communityHelp": "Teile kostenlose Tipps, gewinne Follower und verdiene Referral-Units nach den geltenden Regeln. Leser können dich nach Freischaltung auch mit Units unterstützen.",
+    "communityHelp": "Teile kostenlose Beiträge, baue deine Statistik und Follower auf. Leser können dich freiwillig mit Units belohnen; Referral-Units nach den geltenden Regeln.",
     "notice": "Wähle die Kategorie, die zu dir passt. Die Vergütung richtet sich nach Qualifikation, Vertrag und Nutzung."
   },
   "en": {
@@ -213,9 +213,9 @@ const comparison={
     "individual": "Individual cooperation",
     "qualified": "After qualification",
     "share": "50% of net tip revenue²",
-    "unitNote": "Units are BetInsight’s internal currency. Once the feature is enabled, readers can voluntarily support you with purchased or released earned Units. You can sell eligible Units under the exchange rules or use them on the platform.",
+    "unitNote": "Units are digital usage rights within BetInsight. Readers can reward you with verified purchased or released referral Units. Received reward Units may be sold under exchange rules or spent on eligible services.",
     "terms": "² Compensation after review and contract; no guaranteed earnings.",
-    "communityHelp": "Share free tips, gain followers and earn referral Units under the applicable rules. Once enabled, readers can also support you with Units.",
+    "communityHelp": "Share free posts, build your track record and followers. Readers can voluntarily reward you with Units; referral Units follow applicable rules.",
     "notice": "Choose the category that suits you. Compensation depends on qualification, contract and usage."
   },
   "es": {
@@ -231,9 +231,9 @@ const comparison={
     "individual": "Colaboración individual",
     "qualified": "Tras cumplir requisitos",
     "share": "50 % de ingresos netos por pronósticos²",
-    "unitNote": "Las Units son la moneda interna de BetInsight. Una vez habilitada la función, los lectores podrán apoyarte voluntariamente con Units compradas o ganadas y liberadas. Puedes vender las Units aptas según las reglas del mercado o utilizarlas en la plataforma.",
+    "unitNote": "Las Units son derechos digitales de uso dentro de BetInsight. Los lectores pueden recompensarte con Units compradas verificadas o de referidos liberadas. Las recompensas recibidas pueden venderse según las reglas del mercado o usarse en servicios habilitados.",
     "terms": "² Remuneración tras revisión y contrato; sin ingresos garantizados.",
-    "communityHelp": "Comparte pronósticos gratuitos, gana seguidores y obtén Units por referidos según las reglas vigentes. Una vez habilitada la función, los lectores también podrán apoyarte con Units.",
+    "communityHelp": "Comparte publicaciones gratuitas, construye tu historial y gana seguidores. Los lectores pueden recompensarte voluntariamente con Units; Units de referidos según las reglas vigentes.",
     "notice": "Elige la categoría que más te convenga. La remuneración depende de los requisitos, el contrato y el uso."
   },
   "pt": {
@@ -249,9 +249,9 @@ const comparison={
     "individual": "Colaboração individual",
     "qualified": "Após qualificação",
     "share": "50% da receita líquida dos palpites²",
-    "unitNote": "Units são a moeda interna da BetInsight. Depois de habilitado o recurso, leitores poderão apoiar você voluntariamente com Units compradas ou ganhas e liberadas. Você pode vender Units elegíveis conforme as regras do mercado ou usá-las na plataforma.",
+    "unitNote": "Units são direitos digitais de uso na BetInsight. Leitores podem recompensar você com Units compradas verificadas ou de indicação liberadas. Recompensas recebidas podem ser vendidas segundo as regras do mercado ou usadas em serviços habilitados.",
     "terms": "² Remuneração após avaliação e contrato; sem ganhos garantidos.",
-    "communityHelp": "Compartilhe palpites gratuitos, ganhe seguidores e receba Units de indicação conforme as regras vigentes. Após a habilitação, leitores também poderão apoiar você com Units.",
+    "communityHelp": "Compartilhe publicações gratuitas, desenvolva seu histórico e ganhe seguidores. Leitores podem recompensar você voluntariamente com Units; Units de indicação conforme as regras vigentes.",
     "notice": "Escolha a categoria que mais combina com você. A remuneração depende da qualificação, do contrato e do uso."
   },
   "it": {
@@ -267,9 +267,9 @@ const comparison={
     "individual": "Collaborazione individuale",
     "qualified": "Dopo la qualificazione",
     "share": "50% dei ricavi netti dei pronostici²",
-    "unitNote": "Le Units sono la valuta interna di BetInsight. Una volta attivata la funzione, i lettori potranno sostenerti volontariamente con Units acquistate o guadagnate e sbloccate. Puoi vendere le Units idonee secondo le regole del mercato o usarle sulla piattaforma.",
+    "unitNote": "Le Units sono diritti digitali d'uso in BetInsight. I lettori possono ricompensarti con Units acquistate verificate o referral sbloccate. Le ricompense ricevute possono essere vendute secondo le regole del mercato o usate per servizi abilitati.",
     "terms": "² Compenso dopo verifica e contratto; nessun guadagno garantito.",
-    "communityHelp": "Condividi pronostici gratuiti, ottieni follower e guadagna Units referral secondo le regole vigenti. Dopo l’attivazione, i lettori potranno sostenerti anche con le Units.",
+    "communityHelp": "Condividi post gratuiti, costruisci uno storico e ottieni follower. I lettori possono ricompensarti volontariamente con Units; Units referral secondo le regole vigenti.",
     "notice": "Scegli la categoria adatta a te. Il compenso dipende dalla qualificazione, dal contratto e dall’utilizzo."
   },
   "fr": {
@@ -285,9 +285,9 @@ const comparison={
     "individual": "Collaboration individuelle",
     "qualified": "Après qualification",
     "share": "50 % des recettes nettes des pronostics²",
-    "unitNote": "Les Units sont la monnaie interne de BetInsight. Une fois la fonction activée, les lecteurs pourront vous soutenir volontairement avec des Units achetées ou gagnées et débloquées. Vous pouvez vendre les Units admissibles selon les règles du marché ou les utiliser sur la plateforme.",
+    "unitNote": "Les Units sont des droits numériques d’utilisation au sein de BetInsight. Les lecteurs peuvent vous récompenser avec des Units achetées vérifiées ou de parrainage libérées. Les récompenses reçues peuvent être vendues selon les règles du marché ou utilisées pour les services éligibles.",
     "terms": "² Rémunération après examen et contrat ; aucun revenu garanti.",
-    "communityHelp": "Partagez des pronostics gratuits, gagnez des abonnés et des Units de parrainage selon les règles en vigueur. Après activation, les lecteurs pourront aussi vous soutenir avec des Units.",
+    "communityHelp": "Partagez des publications gratuites, développez votre historique et vos abonnés. Les lecteurs peuvent vous récompenser volontairement avec des Units ; Units de parrainage selon les règles.",
     "notice": "Choisissez la catégorie qui vous convient. La rémunération dépend de la qualification, du contrat et de l’utilisation."
   },
   "nl": {
@@ -303,9 +303,9 @@ const comparison={
     "individual": "Individuele samenwerking",
     "qualified": "Na kwalificatie",
     "share": "50% van de netto-omzet uit tips²",
-    "unitNote": "Units zijn de interne valuta van BetInsight. Zodra de functie actief is, kunnen lezers je vrijwillig steunen met gekochte of vrijgegeven verdiende Units. Je kunt toegestane Units volgens de regels van de marktplaats verkopen of op het platform gebruiken.",
+    "unitNote": "Units zijn digitale gebruiksrechten binnen BetInsight. Lezers kunnen je belonen met geverifieerde gekochte of vrijgegeven referral-Units. Ontvangen beloningen kun je volgens de marktregels verkopen of gebruiken voor toegestane diensten.",
     "terms": "² Vergoeding na beoordeling en contract; geen gegarandeerde inkomsten.",
-    "communityHelp": "Deel gratis tips, krijg volgers en verdien referral-Units volgens de geldende regels. Na activering kunnen lezers je ook met Units steunen.",
+    "communityHelp": "Deel gratis berichten, bouw je statistieken en volgers op. Lezers kunnen je vrijwillig belonen met Units; referral-Units volgens de geldende regels.",
     "notice": "Kies de categorie die bij je past. De vergoeding hangt af van kwalificatie, contract en gebruik."
   },
   "zh-tw": {
@@ -321,9 +321,9 @@ const comparison={
     "individual": "個別合作",
     "qualified": "符合資格後",
     "share": "分析淨收入的 50%²",
-    "unitNote": "Units 是 BetInsight 的平台內部貨幣。功能啟用後，讀者可以自願使用已購買或已解鎖的獎勵 Units 支持你。符合條件的 Units 可依交易市場規則出售，或在平台上使用。",
+    "unitNote": "Units 為 BetInsight 系統內的數位使用權利。讀者可使用經驗證的購買 Units 或已解鎖的推薦 Units 獎勵你。收到的獎勵可依交易規則出售或使用符合資格的服務。",
     "terms": "² 通過審核及簽約後適用；不保證收益。",
-    "communityHelp": "分享免費分析、累積追蹤者，並依現行規則獲得推薦 Units。功能啟用後，讀者亦可使用 Units 支持你。",
+    "communityHelp": "免費分享貼文、累積績效及追蹤者。讀者可自願使用 Units 獎勵你；推薦 Units 依適用規則取得。",
     "notice": "選擇適合你的類別。報酬取決於資格、合約及使用情況。"
   }
 };
@@ -368,7 +368,7 @@ otherCheck.addEventListener('change',syncCategory);
 
 function syncSports(){sports[0].required=!sports.some(x=>x.checked);reveal(other,otherCheck.checked,true)}
 function syncHistory(){historyField.disabled=noHistory.checked;historyField.required=category!=='community'&&!noHistory.checked}
-function syncLinks(){const url=new URL('/',location.href);url.searchParams.set('lang',i18n.lang);for(const id of ['home','back'])document.getElementById(id).href=url.href;}
+function syncLinks(){const code=String(i18n.lang||'en').toLowerCase(), l=['de','en','es','pt','it','fr','nl','zh-tw'].includes(code)?code:'en';const t=document.getElementById('tipsterTermsLink');if(t){t.href=l==='de'?'/de/agb/#rewards':'/'+l+'/terms/#rewards';t.textContent=({de:'AGB und Belohnungen',en:'Terms and rewards',es:'Condiciones y recompensas',pt:'Termos e recompensas',it:'Termini e ricompense',fr:'Conditions et récompenses',nl:'Voorwaarden en beloningen','zh-tw':'條款與獎勵'})[l];}const url=new URL('/',location.href);url.searchParams.set('lang',i18n.lang);for(const id of ['home','back'])document.getElementById(id).href=url.href;}
 function apply(){document.title='BetInsight – '+i18n.t('tipster.title');language.setAttribute('aria-label',i18n.t('tipster.languageLabel'));syncLinks();localizePaths();if(validated)result.textContent=i18n.t('tipster.done')}
 sports.forEach(x=>x.addEventListener('change',syncSports));noHistory.addEventListener('change',syncHistory);
 form.addEventListener('input',()=>{validated=false;result.textContent='';document.querySelector('#draftBox').hidden=true;document.querySelector('#draft').value='';draftSubject.value='';draftLink.href='mailto:betinsight.club@gmail.com'});

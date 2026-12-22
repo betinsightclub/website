@@ -847,7 +847,7 @@ function applyLang(lang){
     if(!r) return;
     const routeKey=a.dataset.route;
     const safeFallback=routeKey==="ads"?(lang==="en"?"/en/ads/":"/de/anzeigen/"):
-      routeKey==="terms"?"/de/agb/":
+      routeKey==="terms"?(lang==="de"?"/de/agb/":"/"+lang+"/terms/"):
       routeKey==="privacy"?"/de/datenschutz/":
       routeKey==="imprint"?"/de/impressum/":"";
     a.href=safeFallback||"/"+lang+"/"+r+"/";

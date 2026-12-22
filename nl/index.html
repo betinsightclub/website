@@ -539,7 +539,7 @@
       <div>
         <h2 class="footer-title" data-i18n="footerLegalTitle">Juridisch</h2>
         <div class="footer-links">
-          <a href="/de/agb/" class="route-link" data-route="terms" data-i18n="footerTerms">Voorwaarden</a>
+          <a href="/nl/terms/" class="route-link" data-route="terms" data-i18n="footerTerms">Voorwaarden</a>
           <a href="/de/datenschutz/" class="route-link" data-route="privacy" data-i18n="footerPrivacy">Privacy</a>
           <a href="/de/impressum/" class="route-link" data-route="imprint" data-i18n="footerImprint">Juridische informatie</a>
         </div>
@@ -847,7 +847,7 @@ function applyLang(lang){
     if(!r) return;
     const routeKey=a.dataset.route;
     const safeFallback=routeKey==="ads"?(lang==="en"?"/en/ads/":"/de/anzeigen/"):
-      routeKey==="terms"?"/de/agb/":
+      routeKey==="terms"?(lang==="de"?"/de/agb/":"/"+lang+"/terms/"):
       routeKey==="privacy"?"/de/datenschutz/":
       routeKey==="imprint"?"/de/impressum/":"";
     const localRoutes=lang==="nl"?["stats","tips","about","faq"]:lang==="zh-tw"?["about","faq"]:null;
