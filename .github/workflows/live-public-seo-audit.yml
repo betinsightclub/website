@@ -26,7 +26,7 @@ jobs:
                   return r.status, r.geturl(), r.headers.get_content_type(), r.read(4000000), r.headers.get('X-Robots-Tag','')
           for attempt in range(12):
               st, final, mime, data, _=fetch(BASE+'/sitemap.xml')
-              if b'/de/academy/registrierung-video/' in data: break
+              if b'/de/academy/registrierung-video/' in data and b'hreflang="zh-Hant-TW" href="https://betinsight.club/zh-tw/faq/"' in data: break
               time.sleep(10)
           else: raise SystemExit('New sitemap not deployed')
           root=ET.fromstring(data)
@@ -62,6 +62,8 @@ jobs:
                       if 'noindex' in (header+','+','.join(h.robots)).lower(): issues.append('noindex')
                       if not h.title: issues.append('missing-title')
                       if not h.lang: issues.append('missing-lang')
+                      if url.endswith('/faq/') or url.endswith('/was-ist-betinsight/') or 'facebook-5' in url:
+                          if alts.get(url) and set(h.alts)!=alts[url]: issues.append('hreflang-mismatch')
                       return dict(url=url,status=status,final=final,lang=h.lang,issues=issues)
                   except Exception as e:
                       if attempt==0: time.sleep(2)
